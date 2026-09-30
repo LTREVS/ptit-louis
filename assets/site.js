@@ -90,14 +90,14 @@ const Balade = (() => {
   const finEl = $('.fin-couloir'); const zoneTitres = $('.titres'); const cartelEl = $('.cartel'); const planEl = $('.plan'); const astuce = $('.astuce');
   const planIci = $('.plan-ici', planEl); const planTrace = $('.plan-trace', planEl);
   let arriveeOn = null;
-  const OCTETS = [22395243, 17917385, 19989676];   // tailles réelles des deux vidéos, écrites par _outils/taille-videos.mjs (secours si le serveur ne donne pas Content-Length)
+  const OCTETS = [23101253, 17917385, 19989676];   // tailles réelles des deux vidéos, écrites par _outils/taille-videos.mjs (secours si le serveur ne donne pas Content-Length)
   const FONDS = ['assets/decor/mur-a.jpg', 'assets/decor/mur-b.jpg']; const NB = D.ailes.length; const F = 400;   // durée du film d'entrée, en vh de scroll (8 s de film)
   const REPART = { 1: [1], 2: [2], 3: [1, 2], 4: [2, 2], 5: [2, 3], 6: [2, 2, 2], 7: [2, 3, 2], 8: [3, 2, 3], 9: [3, 2, 4], 10: [3, 3, 4], 11: [4, 3, 4], 12: [4, 4, 4] };
   // Téléphone tenu droit : le plan du mur (16:9) déborde largement de l'écran, on n'en voit que la bande centrale. La zone d'accrochage s'y adapte,
   // les films et les images passent en version verticale légère (suffixe -m), et l'accrochage se fait sur deux colonnes.
   let DEBOUT = false, M = '', ZONE = { x: 0.5, y: 0.435, w: 0.548, h: 0.595, sol: 0.772 };   // fixés dans initOnce, quand le couloir se construit
   function litOrientation() { DEBOUT = innerHeight > innerWidth * 1.05; M = DEBOUT ? '-m' : ''; if (DEBOUT) ZONE = { x: 0.5, y: 0.425, w: 0.9 * Math.min(1, (innerWidth / innerHeight) / 1.849), h: 0.6, sol: 0.772 }; }
-  const OCTETS_M = [2534000, 2066000, 2097000];
+  const OCTETS_M = [2763741, 2066000, 2097000];
   // position de la porte dans le film (temps s, centre x, haut y, largeur), en fractions de l'image. À re-mesurer si le film change.
   const PORTE = [[0, .494, .112, .404], [0.5, .494, .096, .417], [1.0, .495, .078, .433], [1.5, .496, .052, .456], [2.0, .496, .013, .487], [2.5, .497, -.03, .52]];
   let stations = [], trous = [], S_TOTAL = 1, sAiles = [], sTitres = [], sFin = [0, 1];
@@ -421,7 +421,7 @@ const Balade = (() => {
     D.ailes.forEach((a, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a.court; b.setAttribute('aria-label', `Aller à l'aile ${a.nom}`); b.addEventListener('click', () => allerA(k)); zoneAiles.appendChild(b); });
     $('.film-poster').style.backgroundImage = `url('assets/hero-poster${M}.jpg')`; filmNet.style.backgroundImage = `url('assets/hero-poster${M}.jpg')`; $('.marche-poster').style.backgroundImage = `url('assets/decor/couloir${M}.jpg')`; finEl.style.backgroundImage = `url('assets/decor/fin${M}.jpg')`;
     if (DEBOUT) { scene.classList.add('debout'); const a = $('.astuce'); if (a) a.textContent = "Touche un cadre pour l'ouvrir"; }
-    const OCTETS_L = [4377395, 4397721, 2332982], leger = DEBOUT ? '-m' : '-l', OL = DEBOUT ? OCTETS_M : OCTETS_L, econome = !!(navigator.connection && navigator.connection.saveData);
+    const OCTETS_L = [4405270, 4397721, 2332982], leger = DEBOUT ? '-m' : '-l', OL = DEBOUT ? OCTETS_M : OCTETS_L, econome = !!(navigator.connection && navigator.connection.saveData);
     let parti = false; const go = () => { if (parti) return; parti = true;
       // Ordre pensé pour la première impression : la porte en version légère (le voile se lève), puis EN MÊME TEMPS la porte en pleine qualité et la marche légère ;
       // l'arrivée, qu'on ne voit qu'au bout du couloir, passe après, puis les pleines qualités de la marche et de l'arrivée.
