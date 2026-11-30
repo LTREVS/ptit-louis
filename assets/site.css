@@ -160,8 +160,20 @@ video.hd.hd-arrivee.pret.actif{opacity:1}
 [data-entree="net"] .w{transform:translateY(calc((1 - var(--kc))*10px)) scale(calc(.94 + .06*var(--kc)))}
 [data-entree="dispersion"] .w{transform:translate(calc((1 - var(--kc))*var(--jx,0px)),calc((1 - var(--kc))*var(--jy,0px))) rotate(calc((1 - var(--kc))*var(--jr,0deg)))}
 
-.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font:400 .75rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--text-secondary);transition:opacity .6s var(--e1)}
-.cue i{width:1px;height:34px;background:linear-gradient(var(--laiton),transparent);animation:goutte 2.6s var(--e2) -1s infinite}
+.cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:15px 24px;border:1px solid var(--accent);border-radius:999px;background:rgba(20,12,7,.88);box-shadow:0 10px 36px rgba(10,6,3,.55);font:600 1.125rem/1.2 var(--texte);color:var(--text-primary);white-space:nowrap;cursor:pointer;transition:opacity .4s var(--e1),background .25s}
+.cue:hover{background:#2c1a0e}
+.cue svg{flex:none;fill:none;stroke:var(--accent-hover);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cue-souris{width:22px;height:33px}
+.cue-souris path{animation:cue-molette 1.6s var(--e2) infinite}
+.cue-doigt{width:20px;height:30px;animation:cue-glisse 1.6s var(--e2) infinite}
+.cue-fleche{width:18px;height:22px;animation:cue-fleche 1.6s var(--e2) infinite}
+.cue-doigt,.cue-texte-doigt{display:none}
+.cue.attend,.cue.parti{pointer-events:none}
+@media (pointer:coarse){.cue-souris,.cue-texte-souris,.cue-fleche{display:none}.cue-doigt,.cue-texte-doigt{display:block}}
+@media (max-width:380px){.cue{padding:13px 18px;gap:10px;font-size:1rem}}
+@keyframes cue-molette{0%{transform:none;opacity:1}70%,100%{transform:translateY(9px);opacity:0}}
+@keyframes cue-fleche{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@keyframes cue-glisse{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
 @keyframes goutte{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .cue.parti{opacity:0}
 

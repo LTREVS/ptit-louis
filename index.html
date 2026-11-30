@@ -83,7 +83,12 @@
         <button class="voile-passer" type="button" hidden>Entrer sans attendre</button>
       </div>
       <div class="filet" aria-hidden="true"><i></i></div>
-      <div class="cue" aria-hidden="true"><span>Scrolle pour entrer</span><i></i></div>
+      <button class="cue" type="button" aria-label="Entrer et aller aux premières miniatures">
+        <svg class="cue-souris" viewBox="0 0 24 36" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="33" rx="10.5"/><path d="M12 8v6"/></svg>
+        <svg class="cue-doigt" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 32V5M4 13l8-8 8 8"/></svg>
+        <span class="cue-texte-souris">Fais défiler vers le bas pour entrer</span><span class="cue-texte-doigt">Glisse vers le haut pour entrer</span>
+        <svg class="cue-fleche" viewBox="0 0 20 24" aria-hidden="true"><path d="m3 3 7 7 7-7"/><path d="m3 13 7 7 7-7"/></svg>
+      </button>
       <div class="titres"></div>
       <div class="band band-porte" data-a="0.94" data-b="1" data-entree="montee">
         <p class="titre split">Au bout du couloir,|c'est ton projet.</p>
